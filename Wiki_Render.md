@@ -7,6 +7,11 @@ and render the result either in text, HTML or another format.
 ## HTML Renderer
 The <tt>Text_Renderer</tt> allows to render a wiki document into a text content.
 The formatting rules are ignored except for the paragraphs and sections.
+### Link Renderer
+The <tt>Wiki.Render.Links</tt> package defines the <tt>Link_Renderer</tt> interface used
+for the rendering of links and images.  The interface allows to customize the generated
+links and image source for the final HTML.
+
 ## Text Renderer
 The <tt>Text_Renderer</tt> allows to render a wiki document into a text content.
 The formatting rules are ignored except for the paragraphs and sections.
