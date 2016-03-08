@@ -32,11 +32,22 @@ Wiki document to produce the final HTML or text.
 
 ### Documents
 The <tt>Document</tt> type is used to hold a Wiki document that was parsed by the parser
-with one of the supported syntax.
+with one of the supported syntax.  The <tt>Document</tt> holds two distinct parts:
+
+* A main document body that represents the Wiki content that was parsed.
+* A table of contents part that was built while Wiki sections are collected.
+
+Most of the operations provided by the <tt>Wiki.Documents</tt> package are intended to
+be used by the wiki parser and filters to build the document.
 ### Attributes
-The  <tt>Attributes</tt> package defines a simple management of attributes for
+The <tt>Attributes</tt> package defines a simple management of attributes for
 the wiki document parser.  Attribute lists are described by the <tt>Attribute_List</tt>
-with some operations to append or query for an attribute.
+with some operations to append or query for an attribute.  Attributes are used for
+the Wiki document representation to describe the HTML attributes that were parsed and
+several parameters that describe Wiki content (links, ...).
+
+The wiki filters and wiki plugins have access to the attributes before they are added
+to the Wiki document.  They can check them or modify them according to their needs.
 ### Wiki Parsers
 The <b>Wikis.Parsers</b> package implements a parser for several well known wiki formats
 but also for HTML.  While reading the input, the parser populates a wiki <tt>Document</tt>
@@ -57,6 +68,11 @@ Engine.Set_Syntax (Wiki.SYNTAX_HTML);
 The parser can be configured to use filters.  A filter is added by using the
 <tt>Add_Filter</tt> procedure.  A filter is added at begining of the chain so that
 the filter added last is called first.
+
+```
+Engine.Add_Filter (TOC'Unchecked_Access);
+Engine.Add_Filter (Filter'Unchecked_Access);
+```
 
 The <tt>Parse</tt> procedure is then used to parse either a string content or some stream
 represented by the <tt>Input_Stream</tt> interface.  After the <tt>Parse</tt> procedure
