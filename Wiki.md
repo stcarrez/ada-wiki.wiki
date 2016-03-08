@@ -38,7 +38,14 @@ with one of the supported syntax.  The <tt>Document</tt> holds two distinct part
 * A table of contents part that was built while Wiki sections are collected.
 
 Most of the operations provided by the <tt>Wiki.Documents</tt> package are intended to
-be used by the wiki parser and filters to build the document.
+be used by the wiki parser and filters to build the document.  The document is made of
+nodes whose knowledge is required by the renderer.
+
+A document instance must be declared before parsing a text:
+
+```
+ Doc    : Wiki.Documents.Document;
+```
 ### Attributes
 The <tt>Attributes</tt> package defines a simple management of attributes for
 the wiki document parser.  Attribute lists are described by the <tt>Attribute_List</tt>
@@ -46,15 +53,16 @@ with some operations to append or query for an attribute.  Attributes are used f
 the Wiki document representation to describe the HTML attributes that were parsed and
 several parameters that describe Wiki content (links, ...).
 
-The wiki filters and wiki plugins have access to the attributes before they are added
+The Wiki filters and Wiki plugins have access to the attributes before they are added
 to the Wiki document.  They can check them or modify them according to their needs.
+
+The Wiki renderers use the attributes to render the final HTML content.
 ### Wiki Parsers
 The <b>Wikis.Parsers</b> package implements a parser for several well known wiki formats
 but also for HTML.  While reading the input, the parser populates a wiki <tt>Document</tt>
 instance with headers, paragraphs, links, and other elements.
 
 ```
- Doc    : Wiki.Documents.Document;
  Engine : Wiki.Parsers.Parser;
 ```
 
@@ -67,7 +75,8 @@ Engine.Set_Syntax (Wiki.SYNTAX_HTML);
 
 The parser can be configured to use filters.  A filter is added by using the
 <tt>Add_Filter</tt> procedure.  A filter is added at begining of the chain so that
-the filter added last is called first.
+the filter added last is called first.  The wiki <tt>Document</tt> is always built through
+the filter chain so this allows filters to change or alter the content that was parsed.
 
 ```
 Engine.Add_Filter (TOC'Unchecked_Access);
