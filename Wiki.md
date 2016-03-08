@@ -13,7 +13,6 @@ another Wiki format.  The Wiki engine is used in two steps:
 The Ada Wiki engine is organized in several packages:
 
 * The Wiki stream packages define the interface, types and operations for the Wiki
-```
 engine to read the Wiki or HTML content and for the Wiki renderer to generate the
 HTML or text outputs.
 * The Wiki documents
@@ -28,7 +27,6 @@ support, to hide some Wiki text content when it is rendered or to interact with
 other systems.
 * The Wiki renderers are the last packages which are used for the rendering of the
 Wiki document to produce the final HTML or text.
-```
 
 ### Documents
 The <tt>Document</tt> type is used to hold a Wiki document that was parsed by the parser
