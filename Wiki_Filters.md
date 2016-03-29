@@ -21,10 +21,23 @@ through filter).
 The <tt>TOC_Filter</tt> is a filter used to build the table of contents.
 It collects the headers with the section level as they are added to the
 wiki document.  The TOC is built in the wiki document as a separate node
-and it can be retrieved by using the <tt>Get_TOC</tt> function.
+and it can be retrieved by using the <tt>Get_TOC</tt> function.  To use
+the filter, declare an aliased instance:
+
+```
+ TOC : aliased Wiki.Filters.TOC.TOC_Filter;
+```
+
+and add the filter to the Wiki parser engine:
+
+```
+ Engine.Add_Filter (TOC'Unchecked_Access);
+```
 ### HTML Filters
 The <b>Wiki.Filters.Html</b> package implements a customizable HTML filter that verifies
-the HTML content embedded in the Wiki text.
+the HTML content embedded in the Wiki text.  The HTML filter can be customized to indicate
+the HTML tags that must be accepted or ignored.  By default, the filter accepts all HTML
+tags except <script>, <style>.
 
 The HTML filter may be declared and configured as follows:
 
@@ -35,25 +48,35 @@ F.Forbidden (Wiki.Filters.Html.SCRIPT_TAG);
 F.Forbidden (Wiki.Filters.Html.A_TAG);
 ```
 
-The <tt>Set_Document</tt> operation is used to link the HTML filter to a next filter
-or to the HTML or text renderer:
+The filter is added to the Wiki parser filter chain by using the <tt>Add_Filter</tt>
+operation:
 
 ```
-F.Set_Document (Renderer'Access);
-```
+Engine.Add_Filter (F'Unchecked_Access);
 
-The HTML filter is then either inserted as a document for a previous filter or for
-the wiki parser:
-
-```
-Wiki.Parsers.Parse (F'Access, Wiki_Text, Syntax);
 ```
 ### Collector Filters
-The <tt>Wiki.Filters.Collectors</tt> package defines two filters that can be used to
-collect words or links contained in a Wiki document.  The collector filters are inserted
-in the filter chain and they collect the data as the Wiki text is parsed.  After the
-parsing, the collector filters have collected either the words or the links and they
-can be queried by using the <tt>Find</tt> or <tt>Iterate</tt> operations.
+The <tt>Wiki.Filters.Collectors</tt> package defines three filters that can be used to
+collect words, links or images contained in a Wiki document.  The collector filters are
+inserted in the filter chain and they collect the data as the Wiki text is parsed.
+After the parsing, the collector filters have collected either the words or the links
+and they can be queried by using the <tt>Find</tt> or <tt>Iterate</tt> operations.
+
+The filter is inserted in the filter chain before parsing the Wiki document.
+
+```
+Words : aliased Wiki.Filters.Collectors.Word_Collector_Type;
+...
+Engine.Add_Filter (Words'Unchecked_Access);
+```
+
+Once the document is parsed, the collector filters contains the data that was collected.
+The <tt>Iterate</tt> procedure can be used to have a procedure called for each value
+collected by the filter.
+
+```
+Words.Iterate (Print'Access);
+```
 ### Autolink Filters
 The <tt>Wiki.Filters.Autolink</tt> package defines a filter the transforms URLs
 in the Wiki text into links.
