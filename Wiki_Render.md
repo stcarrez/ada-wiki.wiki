@@ -5,8 +5,8 @@ The <tt>Wiki.Render</tt> package represents the renderer that takes a wiki docum
 and render the result either in text, HTML or another format.
 
 ## HTML Renderer
-The <tt>Text_Renderer</tt> allows to render a wiki document into a text content.
-The formatting rules are ignored except for the paragraphs and sections.
+The <tt>Html_Renderer</tt> allows to render a wiki document into an HTML content.
+
 ### Link Renderer
 The <tt>Wiki.Render.Links</tt> package defines the <tt>Link_Renderer</tt> interface used
 for the rendering of links and images.  The interface allows to customize the generated
