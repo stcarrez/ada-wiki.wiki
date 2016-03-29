@@ -37,7 +37,7 @@ and add the filter to the Wiki parser engine:
 The <b>Wiki.Filters.Html</b> package implements a customizable HTML filter that verifies
 the HTML content embedded in the Wiki text.  The HTML filter can be customized to indicate
 the HTML tags that must be accepted or ignored.  By default, the filter accepts all HTML
-tags except <script>, <style>.
+tags except 'script', 'style'.
 
 The HTML filter may be declared and configured as follows:
 
