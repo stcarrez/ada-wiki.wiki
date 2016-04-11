@@ -17,7 +17,7 @@ engine to read the Wiki or HTML content and for the Wiki renderer to generate th
 HTML or text outputs.
 * The Wiki parser is responsible for parsing HTML or Wiki content according to a
 selected Wiki syntax.  It builds the final Wiki document through filters and plugins.
-* The Wiki filters provides a simple filter framework that allows to plug specific
+* The [[Wiki Filters|Wiki_Filters]] provides a simple filter framework that allows to plug specific
 filters when a Wiki document is parsed and processed.  Filters are used for the
 table of content generation, for the HTML filtering, to collect words or links
 and so on.
