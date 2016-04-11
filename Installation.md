@@ -2,7 +2,7 @@
 
 ## Configure
 
-To use Ada Wiki library, configure as follows:
+Before building the library you should configure it as follows:
 ```
    ./configure
 ```
@@ -16,12 +16,12 @@ locally imported files (in src/util) but the unit tests will not be compiled.
 
 Other configure options:
 
-* **--prefix=** Defines the base installation path (default is /usr/local)
+* **--prefix=**_directory_ Defines the base installation path (default is /usr/local)
 * **--enable-shared** Enable the generation and build of the shared library.
 
 ## Build
 
-
+The library is built by running the **make** command:
 ```
    make
 ```
