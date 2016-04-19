@@ -15,4 +15,5 @@ The library allows to:
 |----------------|---------------|---------
 |[[Installation]]|[[Wiki]]       |[[Examples]]
 
-Ada Wiki Engine is used by [AWA](https://github.com/stcarrez/ada-awa/wiki) for the Wiki application.
+Ada Wiki Engine is used by [AWA](https://github.com/stcarrez/ada-awa/wiki) for the Wiki application
+and an online demonstration is available in the [Atlas](http://demo.vacs.fr/atlas/wikis/view/1/Main) demonstrator.
