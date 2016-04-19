@@ -122,15 +122,15 @@ And then add it to the filter chain:
 After parsing the document, the collector filters will hold the information that you want.
 You will then use the **Iterate** procedure to iterate over each collected item:
 
-   procedure Print (Pos : in Wiki.Filters.Collectors.Cursor) is
-      Count : constant Natural := Wiki.Filters.Collectors.WString_Maps.Element (Pos);
-   begin
-      Ada.Wide_Wide_Text_IO.Put (Wiki.Filters.Collectors.WString_Maps.Key (Pos));
-      Ada.Wide_Wide_Text_IO.Put (" ");
-      Ada.Wide_Wide_Text_IO.Put_Line (Natural'Wide_Wide_Image (Count));
-   end Print;
+    procedure Print (Pos : in Wiki.Filters.Collectors.Cursor) is
+       Count : constant Natural := Wiki.Filters.Collectors.WString_Maps.Element (Pos);
+    begin
+       Ada.Wide_Wide_Text_IO.Put (Wiki.Filters.Collectors.WString_Maps.Key (Pos));
+       Ada.Wide_Wide_Text_IO.Put (" ");
+       Ada.Wide_Wide_Text_IO.Put_Line (Natural'Wide_Wide_Image (Count));
+    end Print;
 
-   Images.Iterate (Print'Access);
-   Links.Iterate (Print'Access);
-   Words.Iterate (Print'Access);
+    Images.Iterate (Print'Access);
+    Links.Iterate (Print'Access);
+    Words.Iterate (Print'Access);
 
