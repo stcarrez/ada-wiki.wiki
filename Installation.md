@@ -7,8 +7,8 @@ Before building the library you should configure it as follows:
    ./configure
 ```
 
-By default the configure is setup to use the Ada Utility Library.  You can disable that
-by using the 'with-ada-util=no' configure option.  When disabled, the build will use some
+By default the configure is setup to use the [Ada Utility Library](https://github.com/stcarrez/ada-util).  You can disable that
+by using the **with-ada-util=no** configure option.  When disabled, the build will use some
 locally imported files (in src/util) but the unit tests will not be compiled.
 ```
    ./configure --with-ada-util=no
