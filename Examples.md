@@ -22,6 +22,8 @@ the HTML or text.
       -c        Render a Creole wiki content
       -s style  Use the CSS style file
 
+### Parsing a Wiki Text
+
 To render a Wiki text you will first need to parse the Wiki text and produce a Wiki document instance.
 For this you will need to declare a number of variables for the Wiki input representation, define a set
 of Wiki filters, declare the Wiki document instance and the Wiki engine instance:
@@ -49,3 +51,25 @@ where **File_Path** is a string that represents the file's path.
 Once the Wiki engine is setup and the input file opened, you can parse the Wiki text and build the Wiki document:
 
          Engine.Parse (Input'Unchecked_Access, Doc);
+
+### Rendering a Wiki Document
+
+After parsing a Wiki text you get a **Wiki.Documents.Document** instance that you can use as many times
+as you want.  To render the Wiki document, you will first choose a renderer according to the target format
+that you need.  The Ada Wiki Engine provides two renderers:
+
+* A Text renderer that produces text outputs,
+* A HTML renderer that generates an HTML presentation for the document.
+
+The renderer needs an output stream instance.
+
+      Output   : aliased Wiki.Streams.Html.Text_IO.Html_File_Output_Stream;
+      Renderer : aliased Wiki.Render.Html.Html_Renderer;
+
+You will then configure the renderer to tell it the output stream to use. You may enable or not
+the rendering of Table Of Content and you just use the **Render** procedure to render the document.
+
+      Renderer.Set_Output_Stream (Output'Unchecked_Access);
+      Renderer.Set_Render_TOC (True);
+      Renderer.Render (Doc);
+
