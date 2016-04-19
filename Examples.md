@@ -28,6 +28,13 @@ To render a Wiki text you will first need to parse the Wiki text and produce a W
 For this you will need to declare a number of variables for the Wiki input representation, define a set
 of Wiki filters, declare the Wiki document instance and the Wiki engine instance:
 
+    with Wiki.Streams.Text_IO;
+    with Wiki.Filters.Html;
+    with Wiki.Filters.Autolink;
+    with Wiki.Filters.TOC;
+    with Wiki.Documents;
+    with Wiki.Parsers;
+    ...
          Input    : aliased Wiki.Streams.Text_IO.File_Input_Stream;
          Filter   : aliased Wiki.Filters.Html.Html_Filter_Type;
          Autolink : aliased Wiki.Filters.Autolink.Autolink_Filter;
@@ -63,6 +70,9 @@ that you need.  The Ada Wiki Engine provides two renderers:
 
 The renderer needs an output stream instance.
 
+    with Wiki.Stream.Html.Text_IO;
+    with Wiki.Render.Html;
+    ...
       Output   : aliased Wiki.Streams.Html.Text_IO.Html_File_Output_Stream;
       Renderer : aliased Wiki.Render.Html.Html_Renderer;
 
@@ -72,4 +82,8 @@ the rendering of Table Of Content and you just use the **Render** procedure to r
       Renderer.Set_Output_Stream (Output'Unchecked_Access);
       Renderer.Set_Render_TOC (True);
       Renderer.Render (Doc);
+
+By default the output stream is configured to write on the standard output.  This means that when
+**Render** is called, the output will be written to the standard output.  You can choose another
+output stream or open the output stream to a file according to your needs.
 
