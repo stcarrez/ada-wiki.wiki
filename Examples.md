@@ -87,3 +87,50 @@ By default the output stream is configured to write on the standard output.  Thi
 **Render** is called, the output will be written to the standard output.  You can choose another
 output stream or open the output stream to a file according to your needs.
 
+## Word Collector Example
+
+The **words** examples shows how to parse a Wiki document in order to extract some information stored
+in the document.  For example you may use it to collect a list of words, a list of links or a list
+of images that are referenced by the document.
+
+    Report list of words or links used in a wiki text file or HTML file
+    Usage: words [-l] [-i] [-m] [-H] [-M] [-d] [-c] {wiki-file}
+      -l        Report links instead of words
+      -i        Report images instead of words
+      -m        Parse a Markdown wiki content
+      -M        Parse a Mediawiki wiki content
+      -d        Parse a Dotclear wiki content
+      -g        Parse a Google wiki content
+      -c        Parse a Creole wiki content
+      -H        Parse an HTML content
+
+This example uses the [[Collectors filter|Wiki_Filters]] to identify and keep the useful information
+while a document is parsed.  You will need to declare the collector filters:
+
+    with Wiki.Filters.Collectors;
+    ...
+       Words      : aliased Wiki.Filters.Collectors.Word_Collector_Type;
+       Links      : aliased Wiki.Filters.Collectors.Link_Collector_Type;
+       Images     : aliased Wiki.Filters.Collectors.Image_Collector_Type;
+
+And then add it to the filter chain:
+
+       Engine.Add_Filter (Words'Unchecked_Access);
+       Engine.Add_Filter (Links'Unchecked_Access);
+       Engine.Add_Filter (Images'Unchecked_Access);
+
+After parsing the document, the collector filters will hold the information that you want.
+You will then use the **Iterate** procedure to iterate over each collected item:
+
+   procedure Print (Pos : in Wiki.Filters.Collectors.Cursor) is
+      Count : constant Natural := Wiki.Filters.Collectors.WString_Maps.Element (Pos);
+   begin
+      Ada.Wide_Wide_Text_IO.Put (Wiki.Filters.Collectors.WString_Maps.Key (Pos));
+      Ada.Wide_Wide_Text_IO.Put (" ");
+      Ada.Wide_Wide_Text_IO.Put_Line (Natural'Wide_Wide_Image (Count));
+   end Print;
+
+   Images.Iterate (Print'Access);
+   Links.Iterate (Print'Access);
+   Words.Iterate (Print'Access);
+
